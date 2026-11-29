@@ -59,7 +59,7 @@ public class MainService {
 	}
 
 	@PostConstruct
-	public void setup() {
+	public synchronized void setup() {
 		boolean cloned = this.gitService.cloneRepositoryIfNotExists();
 		Application.logger.info("Posts cloned: {}", cloned);
 
